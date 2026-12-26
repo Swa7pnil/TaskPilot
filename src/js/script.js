@@ -104,19 +104,28 @@
   if (!reducedMotion && 'IntersectionObserver' in window) {
     revealSections.forEach(section => section.classList.add('reveal-ready'));
     const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => entry.target.classList.toggle('in-view', entry.isIntersecting));
-    }, { threshold: 0.1, rootMargin: '0px 0px -35px 0px' });
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -35px 0px' });
     revealSections.forEach(section => revealObserver.observe(section));
 
     revealTargets.forEach((item, index) => {
       item.style.setProperty('--item-index', index % 6);
       const itemObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => entry.target.classList.toggle('is-visible', entry.isIntersecting));
-      }, { threshold: 0.12, rootMargin: '0px 0px -18px 0px' });
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          itemObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -18px 0px' });
       itemObserver.observe(item);
     });
   } else {
     revealTargets.forEach(item => item.classList.add('is-visible'));
+    revealSections.forEach(section => section.classList.add('in-view'));
   }
   if (location.hash.length > 1) {
     requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: 'auto', block: 'start' }));

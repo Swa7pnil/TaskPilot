@@ -89,3 +89,53 @@ body.motion-ready .site-header .brand-image{animation:logoArrive .7s .2s var(--e
 .hero h1{font-size:clamp(78px,9.2vw,132px);line-height:.96;letter-spacing:-.065em}
 @media(max-width:1050px){.site-header .brand-image{width:124px}.footer .brand-image{width:120px}}
 @media(max-width:700px){.site-header .brand-image{width:108px}.footer .brand-image{width:100px}.hero h1{font-size:clamp(52px,14vw,88px);line-height:.98;letter-spacing:-.06em}}
+
+/* Mobile and responsive fixes */
+.statement h2,.work-heading h2,.services-intro h2,.approach-heading h2,.why-heading h2,.faq-layout h2,.contact h2{text-wrap:balance;overflow-wrap:normal}
+body.menu-open .site-header{z-index:41;background:transparent;border-color:transparent;backdrop-filter:none}
+@media(max-width:700px){
+  html{scroll-padding-top:68px}
+  .hero{min-height:100svh;padding-bottom:84px}
+  .hero-title-wrap{margin-top:clamp(48px,14vw,72px)}
+  .hero-actions{flex-wrap:wrap;row-gap:14px}
+  .hero-orbit{position:relative;top:auto;right:auto;width:min(100%,380px);margin:40px auto 0}
+  .motion-ready .hero-orbit{opacity:.88}
+  .hero-orbit,.motion-ready .hero-orbit{transform:none}
+  .orbit-node{font-size:clamp(8px,2.4vw,9px);white-space:nowrap}
+  .node-inbox{left:8%;top:15%}
+  .node-agent{right:0;top:37%}
+  .node-crm{left:10%;bottom:15%}
+  .node-team{right:4%;bottom:9%}
+  .statement h2{font-size:clamp(36px,11.2vw,72px)}
+  .work-heading h2{font-size:clamp(52px,18vw,82px)}
+  .services-intro h2{font-size:clamp(54px,18.5vw,90px)}
+  .approach-heading h2{font-size:clamp(40px,11.4vw,76px)}
+  .why-heading h2{font-size:clamp(36px,10.6vw,64px)}
+  .faq-layout h2{font-size:clamp(56px,19vw,84px)}
+  .contact h2{font-size:clamp(50px,16.5vw,104px)}
+  .section-kicker{gap:16px;align-items:flex-start}
+  .process-step{opacity:.72}
+  .process-step.active{opacity:1;transform:none}
+  .contact-form input,.contact-form textarea,.contact-form select{font-size:16px}
+  .contact-form input,.contact-form select{min-height:44px}
+  .footer-column a{padding:5px 0}
+  .footer-bottom a{padding:8px 0}
+}
+@media(max-width:380px){
+  .why-grid{grid-template-columns:1fr}
+  .why-grid article,.why-grid article+article{min-height:0;padding:20px 0;border-left:0}
+  .why-grid article+article{border-top:1px solid #dedce3}
+  .statement-index{flex-wrap:wrap}
+  .footer-main{column-gap:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .statement-foot,.statement-index,.work-heading>p,.services-intro>p,.approach-heading>p,.why-heading>p{opacity:1;transform:none}
+  .hero-orbit{transform:none}
+}
+@media(prefers-reduced-motion:reduce) and (min-width:701px){.hero-orbit{transform:translateY(-35%)}}
+@media(max-width:1050px){.process-step.active{transform:none}}
+/* Keep negative letter-spacing from clipping the last glyph, and the dot with its word */
+.heading-word{padding-right:.09em;margin-right:-.09em}
+h2>span{white-space:nowrap}
+@media(max-width:700px){.service-row{grid-template-columns:27px minmax(0,1fr) 32px;padding-right:2px}}
+@media(max-width:700px){.service-row{row-gap:6px;padding-top:12px}.service-detail{margin-top:0}}
